@@ -7,6 +7,7 @@ LibreOffice Writer. Incluye Node.js 22. Pese al nombre, **ya no incluye Java**: 
 |---|---|---|
 | `latest` | `slim` | Debian mínimo, con shell y `wget` |
 | `distroless` | `distroless` | Sin shell ni gestor de paquetes |
+| `legacy` | — | Imagen anterior (root, Java, LibreOffice completo). Sin actualizaciones |
 
 Ambas corren como UID 65532, con `tini` como entrypoint (no lo sobrescribas), y no incluyen `npm`, Calc, Impress, xvfb ni fuentes CJK.
 
