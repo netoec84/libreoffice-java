@@ -40,7 +40,8 @@ RUN bash /closure.sh libreoffice-writer-nogui fontconfig-config tini \
  && mkdir -p /rootfs/etc /rootfs/var/cache /rootfs/usr/bin \
  && cp -a /etc/fonts /etc/libreoffice /rootfs/etc/ \
  && cp -a /var/cache/fontconfig /rootfs/var/cache/ \
- && cp /usr/lib/libreoffice/share/registry/hardening.xcd /rootfs/usr/lib/libreoffice/share/registry/
+ && cp /usr/lib/libreoffice/share/registry/hardening.xcd /rootfs/usr/lib/libreoffice/share/registry/ \
+ && rm /rootfs/usr/lib/libreoffice/program/xpdfimport
 # soffice es un script de shell: en distroless lo reemplaza este lanzador
 COPY --from=launcher /launcher /launcher
 RUN rm -f /rootfs/usr/bin/libreoffice \
