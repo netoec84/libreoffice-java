@@ -2,7 +2,9 @@
 # Copia a /rootfs el cierre de dependencias de los paquetes dados, sin herramientas de sistema.
 set -euo pipefail
 # Lo que ya trae distroless/cc, más lo que sólo sirve para instalar o administrar el sistema.
-EXCLUDE=" libc6 libc-bin base-files netbase tzdata debconf debconf-2.0 cdebconf dpkg perl-base perl ucf sensible-utils coreutils bash dash init-system-helpers adduser passwd login gcc-14-base gnupg gnupg-l10n gpg gpg-agent gpgconf gpgsm dirmngr pinentry-curses fontconfig "
+# libpoppler y libcurl-gnutls sólo los usa la importación de PDF (xpdfimport).
+# El resto de curl, krb5 y sqlite no se puede quitar: sin ellos soffice no carga o no exporta a PDF.
+EXCLUDE=" libc6 libc-bin base-files netbase tzdata debconf debconf-2.0 cdebconf dpkg perl-base perl ucf sensible-utils coreutils bash dash init-system-helpers adduser passwd login gcc-14-base gnupg gnupg-l10n gpg gpg-agent gpgconf gpgsm dirmngr pinentry-curses fontconfig libpoppler147 libcurl3t64-gnutls "
 declare -A seen; queue=("$@")
 while ((${#queue[@]})); do
   p=${queue[0]}; queue=("${queue[@]:1}")

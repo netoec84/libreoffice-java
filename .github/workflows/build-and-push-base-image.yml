@@ -37,6 +37,14 @@ jobs:
       - name: Smoke test
         run: test/smoke.sh "$LOCAL_IMAGE"
 
+      # Informativo: el paso siguiente ignora lo que Debian aún no ha parchado
+      - name: Report unfixed HIGH/CRITICAL vulnerabilities
+        continue-on-error: true
+        run: |
+          report=$(docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \
+            image --scanners vuln --ignore-status fixed --severity HIGH,CRITICAL --exit-code 0 "$LOCAL_IMAGE")
+          printf '### Sin parche: %s\n\n```\n%s\n```\n' "$LOCAL_IMAGE" "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Fail on fixable HIGH/CRITICAL vulnerabilities
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \

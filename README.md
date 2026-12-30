@@ -31,6 +31,11 @@ forma exec, por ejemplo:
 HEALTHCHECK CMD ["node", "-e", "fetch('http://localhost:3000/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 ```
 
+## Vulnerabilidades
+
+El CI falla solo con HIGH/CRITICAL que ya tienen parche. Las que no lo tienen aparecen en el resumen
+de cada ejecución, sin bloquear.
+
 ## Desarrollo
 
 ```bash
